@@ -1,4 +1,7 @@
-﻿using System.Text;
+﻿using System.Collections;
+using System.Collections.ObjectModel;
+using System.Runtime.Serialization.Json;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -16,13 +19,103 @@ namespace ISE
     /// </summary>
     public partial class MainWindow : Window
     {
+        bool isPressed = false;
+        private readonly ObservableCollection<FinanceEntry> financeEntries = [];
         public MainWindow()
         {
             InitializeComponent();
         }
-        public void closeButton_Click(object sender, RoutedEventArgs e)
+        private void CloseButton_Click(object sender, RoutedEventArgs e)
         {
             this.Close();
         }
+        private void ExpandButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (!isPressed)
+            {
+                SystemCommands.MaximizeWindow(this);
+                isPressed = true;
+            }
+            else
+            {
+                SystemCommands.RestoreWindow(this);
+                isPressed = false;
+            }
+        }
+        private void CollapseButton_Click(object sender, RoutedEventArgs e)
+        {
+            SystemCommands.MinimizeWindow(this);
+        }
+        private void AddTabButton_Click(object sender, RoutedEventArgs e)
+        {
+            AddNewTabWindow tabWindow = new();
+            tabWindow.ShowDialog();
+            UIElement? data = null;
+            if (tabWindow.DialogResult == true)
+            {
+                switch (tabWindow.SelectedTabKind)
+                {
+                    case TabKind.Table:
+                        data = CreateTable();
+                        break;
+                    case TabKind.Chart:
+                        data = CreateChart();
+                        break;
+                }
+
+                tabControl.Items.Add(new TabItem { Header = new TextBlock { Text = tabWindow.NameOfTab }, Content = data });
+            }
+        }
+        private void RefreshTable()
+        {
+            financeEntries.Clear();
+            foreach (UIElement el in wasteCheckBoxes.Items)
+                if (el is CheckBox ch && ch.IsChecked == true)
+                    financeEntries.Add(GetByCategory((Category)ch.Tag));
+        }
+        private DataGrid CreateTable()
+        {
+            DataGrid dataGrid = new()
+            {
+                ItemsSource = financeEntries,
+                CanUserAddRows = false
+            };
+            RefreshTable();
+            return dataGrid;
+        }
+        private void CategoryChanged(object sender, RoutedEventArgs e)
+        {
+            RefreshTable();
+        }
+        
+        //?????
+        public static FinanceEntry GetByCategory(Category category)
+        {
+            FinanceEntry entry = new()
+            {
+                Amount = 52,
+                Id = 1,
+                Date = DateTime.Now,
+                Category = category,
+                EntryType = EntryType.Expense
+            };
+            return entry;
+        }
+        //?????
+        private DataGrid CreateChart()
+        {
+            DataGrid dataGrid = new DataGrid();
+            List<FinanceEntry> financeEntries = new List<FinanceEntry>();
+            foreach (UIElement el in wasteCheckBoxes.Items)
+            {
+                if (el is CheckBox ch && ch.IsChecked == true)
+                {
+                    financeEntries.Add(GetByCategory((Category)ch.Tag));
+                }
+            }
+            dataGrid.ItemsSource = financeEntries;
+            return dataGrid;
+        }
+        
     }
 }
