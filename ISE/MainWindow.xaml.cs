@@ -1,5 +1,8 @@
-﻿using System.Collections;
+﻿using Dapper;
+using Microsoft.Data.Sqlite;
+using System.Collections;
 using System.Collections.ObjectModel;
+using System.Data;
 using System.Runtime.Serialization.Json;
 using System.Text;
 using System.Windows;
@@ -20,7 +23,7 @@ namespace ISE
     public partial class MainWindow : Window
     {
         bool isPressed = false;
-        private readonly ObservableCollection<FinanceEntry> financeEntries = [];
+        private readonly ObservableCollection<TransactionModel> financeEntries = [];
         public MainWindow()
         {
             InitializeComponent();
@@ -69,16 +72,32 @@ namespace ISE
         private void RefreshTable()
         {
             financeEntries.Clear();
-            foreach (UIElement el in wasteCheckBoxes.Items)
-                if (el is CheckBox ch && ch.IsChecked == true)
-                    financeEntries.Add(GetByCategory((Category)ch.Tag));
+            foreach (UIElement el in treeOfTypes.Items)
+            {
+                if(el is TreeViewItem tv)
+                {
+                    foreach(UIElement uI in tv.Items)
+                    {
+                        if (uI is CheckBox ch && ch.IsChecked == true)
+                        {
+                            foreach (var tr in TransactionRepository.GetTransactions((Category)ch.Tag))
+                            {
+                                financeEntries.Add(tr);
+                            }
+                        }    
+                    }
+                }
+            }
+                
         }
         private DataGrid CreateTable()
         {
             DataGrid dataGrid = new()
             {
                 ItemsSource = financeEntries,
-                CanUserAddRows = false
+                CanUserAddRows = false,
+                AutoGenerateColumns = true,
+                IsReadOnly = true
             };
             RefreshTable();
             return dataGrid;
@@ -87,35 +106,9 @@ namespace ISE
         {
             RefreshTable();
         }
-        
-        //?????
-        public static FinanceEntry GetByCategory(Category category)
-        {
-            FinanceEntry entry = new()
-            {
-                Amount = 52,
-                Id = 1,
-                Date = DateTime.Now,
-                Category = category,
-                EntryType = EntryType.Expense
-            };
-            return entry;
-        }
-        //?????
         private DataGrid CreateChart()
         {
-            DataGrid dataGrid = new DataGrid();
-            List<FinanceEntry> financeEntries = new List<FinanceEntry>();
-            foreach (UIElement el in wasteCheckBoxes.Items)
-            {
-                if (el is CheckBox ch && ch.IsChecked == true)
-                {
-                    financeEntries.Add(GetByCategory((Category)ch.Tag));
-                }
-            }
-            dataGrid.ItemsSource = financeEntries;
-            return dataGrid;
+            throw new NotImplementedException();
         }
-        
     }
 }

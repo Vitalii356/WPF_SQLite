@@ -49,24 +49,16 @@
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
                             <Border CornerRadius="12" Background="#FFFE6262" Width="13" Height="13"/>
-                        </ControlTemplate>  
+                        </ControlTemplate>
                     </Button.Template>
                 </Button>
             </StackPanel>
         </Grid>
-        <Button x:Name="addTabButton" Grid.Column="0" Grid.Row="1" Content="AddTab" Click="AddTabButton_Click">
-            <Button.Template>
-                <ControlTemplate TargetType="Button">
-                    <Border CornerRadius="15" Background="#FF2E72A2" Width="15" Height="15" Margin="2 2 2 2">
-                        <Grid>
-                            <Border CornerRadius="0.5" Background="White" Width="2" Height="9"/>
-                            <Border CornerRadius="0.5" Background="White" Width="9" Height="2"/>
-                        </Grid>
-                    </Border>
-                </ControlTemplate>
-            </Button.Template>
-        </Button>
-        <TabControl x:Name="tabControl" Grid.Row="1" Grid.Column="1" Grid.RowSpan="2"/>
+        <DockPanel Grid.Row="1" Grid.Column="1" LastChildFill="False">
+            <Button x:Name="addTabButton" Content="Add Tab" Click="AddTabButton_Click" DockPanel.Dock="Left"/>
+            <Button x:Name="addTransactionButton" Content="Add Transaction" DockPanel.Dock="Right"/>
+        </DockPanel>
+        <TabControl x:Name="tabControl" Grid.Row="2" Grid.Column="1"/>
         <GridSplitter x:Name="splitter" Grid.Column="2" Grid.Row ="1" Grid.RowSpan="2" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Background="Transparent"/>
         <Grid Grid.Row="1" Grid.Column="3" Grid.RowSpan="2">
             <Grid.RowDefinitions>
@@ -74,18 +66,19 @@
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
+            <Button x:Name="addCategory" Content="Add Category" Grid.Row="0"/>
             <TreeView x:Name="treeOfTypes" Grid.Row="1">
-                <TreeViewItem x:Name="wasteCheckBoxes" Header="Waste">
+                <TreeViewItem Tag="{x:Static local:EntryType.Expense}" Header="Waste">
                     <CheckBox Tag="{x:Static local:Category.Food}" Content="Food" Checked="CategoryChanged" Unchecked="CategoryChanged"/>
                     <CheckBox Tag="{x:Static local:Category.Subscriptions}" Content="Subscriptions" Checked="CategoryChanged" Unchecked="CategoryChanged"/>
-                    <CheckBox Tag="{x:Static local:Category.Entertaimnet}" Content="Entertaiments" Checked="CategoryChanged" Unchecked="CategoryChanged"/>
+                    <CheckBox Tag="{x:Static local:Category.Entertainment}" Content="Entertaiments" Checked="CategoryChanged" Unchecked="CategoryChanged"/>
                     <CheckBox Tag="{x:Static local:Category.Purchases}" Content="Purchases" Checked="CategoryChanged" Unchecked="CategoryChanged"/>
                     <CheckBox Tag="{x:Static local:Category.Health}" Content="Health" Checked="CategoryChanged" Unchecked="CategoryChanged"/>
                 </TreeViewItem>
-                <TreeViewItem Header="Incomes">
+                <TreeViewItem Tag="{x:Static local:EntryType.Income}" Header="Incomes">
                     <CheckBox Tag="{x:Static local:Category.Job}" Content="Job" Checked="CategoryChanged" Unchecked="CategoryChanged"/>
                 </TreeViewItem>
-                <TreeViewItem Header="Savings">
+                <TreeViewItem Tag="{x:Static local:EntryType.Saving}" Header="Savings">
                     <CheckBox Tag="{x:Static local:Category.SavedMoney}" Content="SavedMoney" Checked="CategoryChanged" Unchecked="CategoryChanged"/>
                 </TreeViewItem>
             </TreeView>
