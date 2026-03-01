@@ -26,7 +26,7 @@ namespace ISE
         {
             InitializeComponent();
         }
-        private void confirmNewTab_Click(object sender, RoutedEventArgs e)
+        private void ConfirmNewTab_Click(object sender, RoutedEventArgs e)
         {
             if (TableRadioButton.IsChecked == true)
                 SelectedTabKind = TabKind.Table;
@@ -39,7 +39,7 @@ namespace ISE
             }
                 
         }
-        private void cancelButton_Click(object sender, RoutedEventArgs e)
+        private void CancelButton_Click(object sender, RoutedEventArgs e)
         {
             this.DialogResult = false;
             this.Close();

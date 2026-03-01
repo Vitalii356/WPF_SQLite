@@ -5,8 +5,35 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ISE"
         mc:Ignorable="d"
-        Title="AddNewTransactionWindow" Height="450" Width="800">
+        Title="AddNewTransactionWindow" Height="200" Width="250">
     <Grid>
-        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="0">
+            <Label Content="Amount" Margin="0 5 0 0"/>
+            <Label Content="Type" Margin="0 5 0 0"/>
+            <Label Content="Category" Margin="0 5 0 0"/>
+            <Label Content="Date" Margin="0 5 0 0"/>
+        </StackPanel>
+        <StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left">
+            <TextBox x:Name="amountTBox" Width="110" Height="24" Margin="0 7 0 0"/>
+            <ComboBox x:Name="typeCBox" Width="110" Height="24" Margin="0 7 0 0" SelectionChanged="ComboBox_SelectionChanged">
+                <ComboBoxItem Tag="{x:Static local:EntryType.Expense}" Content="Waste"/>
+                <ComboBoxItem Tag="{x:Static local:EntryType.Income}" Content="Incomes"/>
+                <ComboBoxItem Tag="{x:Static local:EntryType.Saving}" Content="Saved money"/>
+            </ComboBox>
+            <ComboBox x:Name="categoryCBox" Width="110" Height="24" Margin="0 7 0 0" />
+            <DatePicker x:Name="dataPicker" Width="110" Height="24" Text="A" Margin="0 7 0 0"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="10" HorizontalAlignment="Right">
+            <Button Content="Cancel" Width="60" Height="20" Margin="0 0 5 0"/>
+            <Button Content="Confirm" Width="60" Height="20" Click="ConfirmTransactionButton_Click"/>
+        </StackPanel>
     </Grid>
 </Window>

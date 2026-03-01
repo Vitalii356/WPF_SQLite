@@ -17,8 +17,8 @@
                     <RadioButton GroupName="kindOfTab" x:Name="TableRadioButton" Content="Table" Margin="15 0 0 0"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
-                    <Button x:Name="CancelButton" Content="Cancel" Click="cancelButton_Click"/>
-                    <Button x:Name="ConfirmButton" Content="Confirm" Click="confirmNewTab_Click"/>
+                    <Button x:Name="CancelButton" Content="Cancel" Click="CancelButton_Click"/>
+                    <Button x:Name="ConfirmButton" Content="Confirm" Click="ConfirmNewTab_Click"/>
                 </StackPanel>
                 
             </StackPanel>

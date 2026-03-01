@@ -13,9 +13,10 @@ namespace ISE
         {
             using IDbConnection conn = new SqliteConnection(DB.GetConnectionString());
             string sql = @"INSERT INTO Transactions 
-                           (Category, Amount, Date) 
-                           VALUES (@Category, @Amount, @Date)";
-            conn.Execute(sql, transaction);
+                           (Category, EntryType, Amount, Date) 
+                           VALUES (@Category, @EntryType, @Amount, @Date)";
+            conn.Execute(sql, new { Category = transaction.Category.ToString(),EntryType = transaction.EntryType.ToString(), Amount = transaction.Amount, Date = transaction.Date });
+
         }
         public static List<TransactionModel> GetTransactions(Category category)
         {

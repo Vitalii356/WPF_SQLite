@@ -51,7 +51,11 @@ namespace ISE
         }
         private void AddTabButton_Click(object sender, RoutedEventArgs e)
         {
-            AddNewTabWindow tabWindow = new();
+            AddNewTabWindow tabWindow = new()
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
             tabWindow.ShowDialog();
             UIElement? data = null;
             if (tabWindow.DialogResult == true)
@@ -102,13 +106,20 @@ namespace ISE
             RefreshTable();
             return dataGrid;
         }
-        private void CategoryChanged(object sender, RoutedEventArgs e)
-        {
-            RefreshTable();
-        }
+        private void CategoryChanged(object sender, RoutedEventArgs e) => RefreshTable();
         private DataGrid CreateChart()
         {
             throw new NotImplementedException();
+        }
+        private void AddTransactionButton_Click(object sender, RoutedEventArgs e)
+        {
+            AddNewTransactionWindow transactionWindow = new()
+            {
+                Owner = this,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            transactionWindow.ShowDialog();
+
         }
     }
 }

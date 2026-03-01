@@ -24,13 +24,13 @@ namespace ISE
     public class TransactionModel
     {
         public int Id {  get; set; }
-        public long Date { get; set; }
+        public string? Date { get; set; }
         public decimal Amount { get; set; }
         public Category Category { get; set; }
         public EntryType EntryType { get; set; }
 
         public TransactionModel() { }
-        public TransactionModel(long date, decimal amount, Category category, EntryType entryType)
+        public TransactionModel(string date, decimal amount, Category category, EntryType entryType)
         {
             this.Date = date;
             this.Amount = amount;
